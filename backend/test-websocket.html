@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+    <h1>IoT WebSocket Test</h1>
+    <div id="status">Disconnected</div>
+    <div id="messages"></div>
+
+    <script>
+        // Replace with your actual token
+        const token = '';
+        
+        const socket = io('http://localhost:5000', {
+            auth: {
+                token: token
+            }
+        });
+
+        socket.on('connect', () => {
+            document.getElementById('status').innerHTML = 'Connected';
+            console.log('Connected to WebSocket');
+            
+            // Subscribe to a device
+            socket.emit('subscribe_device', 'ESP32_001');
+        });
+
+        socket.on('sensor_data', (data) => {
+            console.log('Sensor data:', data);
+            const msg = `Temperature: ${data.data.temperature}°C, 
+                        Humidity: ${data.data.humidity}%, 
+                        Light: ${data.data.light_level}`;
+            document.getElementById('messages').innerHTML += 
+                `<p>${new Date().toLocaleTimeString()}: ${msg}</p>`;
+        });
+
+        socket.on('device_status', (data) => {
+            console.log('Device status:', data);
+        });
+
+        socket.on('control_response', (data) => {
+            console.log('Control response:', data);
+        });
+
+        socket.on('disconnect', () => {
+            document.getElementById('status').innerHTML = 'Disconnected';
+        });
+    </script>
+</body>
+</html>
