@@ -55,8 +55,8 @@ const DeviceCard = ({ device, sensorData, onClick }) => {
         </Box>
 
         {isOnline && sensorData && (
-          <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={4}>
+          <Grid spacing={2} columns={12} sx={{ mt: 1 }}>
+            <Grid span={4}>
               <Box display="flex" alignItems="center" flexDirection="column">
                 <Thermostat color="error" />
                 <Typography variant="h6">
@@ -67,7 +67,7 @@ const DeviceCard = ({ device, sensorData, onClick }) => {
                 </Typography>
               </Box>
             </Grid>
-            <Grid item xs={4}>
+            <Grid span={4}>
               <Box display="flex" alignItems="center" flexDirection="column">
                 <WaterDrop color="info" />
                 <Typography variant="h6">
@@ -78,7 +78,7 @@ const DeviceCard = ({ device, sensorData, onClick }) => {
                 </Typography>
               </Box>
             </Grid>
-            <Grid item xs={4}>
+            <Grid span={4}>
               <Box display="flex" alignItems="center" flexDirection="column">
                 <LightMode color="warning" />
                 <Typography variant="h6">
