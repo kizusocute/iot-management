@@ -56,7 +56,7 @@ const SensorChart = ({ deviceId }) => {
           time: moment().format('HH:mm'),
           temperature: update.data.temperature,
           humidity: update.data.humidity,
-          light: update.data.light
+          light: update.data.light_level
         };
         
         setData(prev => {
