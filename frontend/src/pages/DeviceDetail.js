@@ -49,19 +49,16 @@ const DeviceDetail = () => {
     try {
       setLoading(true);
       
-      // Load device info
       const deviceResponse = await deviceService.getDevice(deviceId);
       if (deviceResponse.success) {
         setDevice(deviceResponse.data);
       }
 
-      // Load current sensor data
       const dataResponse = await deviceService.getCurrentData(deviceId);
       if (dataResponse.success) {
         setSensorData(dataResponse.data);
       }
 
-      // Load statistics
       const statsResponse = await deviceService.getStatistics(deviceId);
       if (statsResponse.success) {
         setStatistics(statsResponse.data);
@@ -153,119 +150,121 @@ const DeviceDetail = () => {
 
       {/* Tab Content */}
       {activeTab === 0 && (
-        <Grid container spacing={3}>
-          {/* Current Sensor Data */}
-          <Grid item xs={12} md={4}>
-            <Paper sx={{ p: 3 }}>
-              <Typography variant="h6" gutterBottom>
-                Current Sensor Data
-              </Typography>
-              {sensorData ? (
-                <Box>
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="body2" color="textSecondary">
-                      Temperature
-                    </Typography>
-                    <Typography variant="h4">
-                      {sensorData.temperature}°C
+        <>
+          <Grid container spacing={3}>
+            {/* Current Sensor Data */}
+            <Grid item xs={12} md={4}>
+              <Paper sx={{ p: 3 }}>
+                <Typography variant="h6" gutterBottom>
+                  Current Sensor Data
+                </Typography>
+                {sensorData ? (
+                  <Box>
+                    <Box sx={{ mb: 2 }}>
+                      <Typography variant="body2" color="textSecondary">
+                        Temperature
+                      </Typography>
+                      <Typography variant="h4">
+                        {sensorData.temperature}°C
+                      </Typography>
+                    </Box>
+                    <Box sx={{ mb: 2 }}>
+                      <Typography variant="body2" color="textSecondary">
+                        Humidity
+                      </Typography>
+                      <Typography variant="h4">
+                        {sensorData.humidity}%
+                      </Typography>
+                    </Box>
+                    <Box sx={{ mb: 2 }}>
+                      <Typography variant="body2" color="textSecondary">
+                        Light Level
+                      </Typography>
+                      <Typography variant="h4">
+                        {sensorData.light_level}%
+                      </Typography>
+                    </Box>
+                    <Typography variant="caption" color="textSecondary">
+                      Last update: {moment(sensorData.timestamp).format('HH:mm:ss')}
                     </Typography>
                   </Box>
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="body2" color="textSecondary">
-                      Humidity
-                    </Typography>
-                    <Typography variant="h4">
-                      {sensorData.humidity}%
-                    </Typography>
-                  </Box>
-                  <Box sx={{ mb: 2 }}>
-                    <Typography variant="body2" color="textSecondary">
-                      Light Level
-                    </Typography>
-                    <Typography variant="h4">
-                      {sensorData.light_level}%
-                    </Typography>
-                  </Box>
-                  <Typography variant="caption" color="textSecondary">
-                    Last update: {moment(sensorData.timestamp).format('HH:mm:ss')}
+                ) : (
+                  <Typography color="textSecondary">
+                    No data available
                   </Typography>
-                </Box>
-              ) : (
-                <Typography color="textSecondary">
-                  No data available
+                )}
+              </Paper>
+            </Grid>
+
+            {/* Statistics */}
+            <Grid item xs={12} md={8}>
+              <Paper sx={{ p: 3 }}>
+                <Typography variant="h6" gutterBottom>
+                  24 Hour Statistics
                 </Typography>
-              )}
-            </Paper>
+                {statistics ? (
+                  <Grid container spacing={2}>
+                    <Grid item xs={4}>
+                      <Box textAlign="center">
+                        <Typography variant="body2" color="textSecondary">
+                          Avg Temperature
+                        </Typography>
+                        <Typography variant="h5">
+                          {parseFloat(statistics.avg_temperature).toFixed(1)}°C
+                        </Typography>
+                        <Typography variant="caption" color="textSecondary">
+                          Min: {parseFloat(statistics.min_temperature).toFixed(1)} / 
+                          Max: {parseFloat(statistics.max_temperature).toFixed(1)}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={4}>
+                      <Box textAlign="center">
+                        <Typography variant="body2" color="textSecondary">
+                          Avg Humidity
+                        </Typography>
+                        <Typography variant="h5">
+                          {parseFloat(statistics.avg_humidity).toFixed(1)}%
+                        </Typography>
+                        <Typography variant="caption" color="textSecondary">
+                          Min: {parseFloat(statistics.min_humidity).toFixed(1)} / 
+                          Max: {parseFloat(statistics.max_humidity).toFixed(1)}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                    <Grid item xs={4}>
+                      <Box textAlign="center">
+                        <Typography variant="body2" color="textSecondary">
+                          Avg Light
+                        </Typography>
+                        <Typography variant="h5">
+                          {parseFloat(statistics.avg_light).toFixed(0)}%
+                        </Typography>
+                        <Typography variant="caption" color="textSecondary">
+                          Total readings: {statistics.total_readings}
+                        </Typography>
+                      </Box>
+                    </Grid>
+                  </Grid>
+                ) : (
+                  <Typography color="textSecondary">
+                    No statistics available
+                  </Typography>
+                )}
+              </Paper>
+            </Grid>
           </Grid>
 
-          {/* Statistics */}
-          <Grid item xs={12} md={8}>
-            <Paper sx={{ p: 3 }}>
-              <Typography variant="h6" gutterBottom>
-                24 Hour Statistics
-              </Typography>
-              {statistics ? (
-                <Grid container spacing={2}>
-                  <Grid item xs={4}>
-                    <Box textAlign="center">
-                      <Typography variant="body2" color="textSecondary">
-                        Avg Temperature
-                      </Typography>
-                      <Typography variant="h5">
-                        {parseFloat(statistics.avg_temperature).toFixed(1)}°C
-                      </Typography>
-                      <Typography variant="caption" color="textSecondary">
-                        Min: {parseFloat(statistics.min_temperature).toFixed(1)} / 
-                        Max: {parseFloat(statistics.max_temperature).toFixed(1)}
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={4}>
-                    <Box textAlign="center">
-                      <Typography variant="body2" color="textSecondary">
-                        Avg Humidity
-                      </Typography>
-                      <Typography variant="h5">
-                        {parseFloat(statistics.avg_humidity).toFixed(1)}%
-                      </Typography>
-                      <Typography variant="caption" color="textSecondary">
-                        Min: {parseFloat(statistics.min_humidity).toFixed(1)} / 
-                        Max: {parseFloat(statistics.max_humidity).toFixed(1)}
-                      </Typography>
-                    </Box>
-                  </Grid>
-                  <Grid item xs={4}>
-                    <Box textAlign="center">
-                      <Typography variant="body2" color="textSecondary">
-                        Avg Light
-                      </Typography>
-                      <Typography variant="h5">
-                        {parseFloat(statistics.avg_light).toFixed(0)}%
-                      </Typography>
-                      <Typography variant="caption" color="textSecondary">
-                        Total readings: {statistics.total_readings}
-                      </Typography>
-                    </Box>
-                  </Grid>
-                </Grid>
-              ) : (
-                <Typography color="textSecondary">
-                  No statistics available
-                </Typography>
-              )}
-            </Paper>
-          </Grid>
-
-          {/* Chart */}
-          <Grid item xs={12}>
+          {/* Sensor Chart moved out of Grid */}
+          <Box mt={3}>
             <Paper sx={{ p: 3 }}>
               <Typography variant="h6" gutterBottom>
                 Sensor History
               </Typography>
               <SensorChart deviceId={deviceId} />
             </Paper>
-          </Grid>
-        </Grid>
+          </Box>
+        </>
       )}
 
       {activeTab === 1 && isOnline && (

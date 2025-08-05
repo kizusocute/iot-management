@@ -10,7 +10,7 @@
 // ===== CONFIGURATION - THAY ĐỔI THÔNG TIN NÀY =====
 const char* ssid = "Kizu";              // Thay bằng tên WiFi của bạn
 const char* password = "0342323090";       // Thay bằng password WiFi
-const char* mqtt_server = "192.168.1.5";        // Thay bằng IP máy tính của bạn
+const char* mqtt_server = "192.168.1.4";        // Thay bằng IP máy tính của bạn
 const int mqtt_port = 1883;
 const char* device_id = "ESP32_001";
 // ==================================================
